@@ -1,4 +1,6 @@
-# lararust
+<p align="center"><img src="docs/banner.gif" alt="lararust: migrate Laravel PHP to Laravel for Rust" width="100%"></p>
+
+# Lararust
 
 [![crates.io](https://img.shields.io/crates/v/lararust.svg)](https://crates.io/crates/lararust)
 
