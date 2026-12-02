@@ -21,6 +21,7 @@ pub fn command(app: &Path, database: &Path) -> Command {
 }
 
 pub fn env(database: &Path) -> Vec<(&'static str, String)> {
+    let database = std::path::absolute(database).unwrap_or_else(|_| database.to_path_buf());
     vec![
         ("APP_ENV", "local".to_owned()),
         ("APP_DEBUG", "false".to_owned()),

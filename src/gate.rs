@@ -63,7 +63,7 @@ pub fn binary(rust_app: &Path) -> Result<PathBuf> {
 }
 
 pub fn start(rust_app: &Path, state: &State, workspace: &Workspace) -> Result<Apps> {
-    let database = workspace.database();
+    let database = std::path::absolute(workspace.database())?;
     db_restore(workspace)?;
     let php_port = php::free_port()?;
     let php = php::serve(&state.php_app, &database, php_port)?;
