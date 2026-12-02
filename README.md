@@ -1,5 +1,7 @@
 # lararust
 
+[![crates.io](https://img.shields.io/crates/v/lararust.svg)](https://crates.io/crates/lararust)
+
 Migrate a **Laravel PHP** application to **[Laravel for Rust](https://github.com/laravel/rust)**, the official Laravel framework for Rust, route by route, and check that it still behaves the same.
 
 This is not a generic PHP-to-Rust translator. The output is a Laravel for Rust app: `#[model]` structs and relationships, `#[laravel::input]` validated inputs, Laravel for Rust migrations, routes, and handlers.
@@ -25,9 +27,13 @@ analyze ─▶ scaffold ─▶ record ─▶ gate ─▶ port (AI agent loop) �
 ## Install
 
 ```sh
+cargo install lararust
+```
+
+Prebuilt binaries for Linux, macOS, and Windows are on the [releases page](https://github.com/ezhasyafaat/lararust/releases). To install the latest `main`:
+
+```sh
 cargo install --git https://github.com/ezhasyafaat/lararust
-# or, from a checkout
-cargo install --path .
 ```
 
 ## Quick start
