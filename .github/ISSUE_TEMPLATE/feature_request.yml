@@ -1,0 +1,26 @@
+name: Feature request
+description: A Laravel construct or workflow lararust should support
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What do you want to migrate?
+      description: The Laravel PHP feature or pattern lararust doesn't handle yet.
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: Laravel PHP example
+      render: php
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected Laravel for Rust output
+      description: What the generated Laravel for Rust code should look like, if you know.
+      render: rust
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives or workarounds

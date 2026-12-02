@@ -1,0 +1,44 @@
+name: Bug report
+description: Something lararust gets wrong or crashes on
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What you expected, and what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: command
+    attributes:
+      label: Command and output
+      description: The lararust command you ran and its full output.
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Minimal Laravel code
+      description: The smallest route, controller, model, migration, or FormRequest that reproduces it.
+      render: php
+  - type: input
+    id: version
+    attributes:
+      label: lararust version
+      description: Output of `lararust --version`.
+      placeholder: lararust 0.1.0
+    validations:
+      required: true
+  - type: textarea
+    id: doctor
+    attributes:
+      label: lararust doctor
+      description: Output of `lararust doctor`.
+      render: shell
+  - type: input
+    id: os
+    attributes:
+      label: Operating system
+      placeholder: macOS 15, Ubuntu 24.04, Windows 11
