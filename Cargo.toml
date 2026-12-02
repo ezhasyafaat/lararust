@@ -1,0 +1,30 @@
+[package]
+name = "lararust"
+version = "0.1.0"
+edition = "2024"
+description = "Migrate a Laravel PHP app to Laravel Rust, route by route, checked against the original's recorded behavior."
+license = "MIT"
+readme = "README.md"
+repository = "https://github.com/ezhasyafaat/lararust"
+keywords = ["laravel", "migration", "php", "codegen", "cli"]
+categories = ["command-line-utilities", "development-tools"]
+exclude = ["DESIGN.md", "tests/agents"]
+
+[[bin]]
+name = "lararust"
+path = "src/main.rs"
+
+[dependencies]
+anyhow = "1"
+base64 = "0.23.1"
+clap = { version = "4", features = ["derive"] }
+indexmap = { version = "2.14.2", features = ["serde"] }
+regex = "1"
+rusqlite = { version = "0.32", features = ["bundled"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+shell-words = "1.1.1"
+tree-sitter = "0.27.2"
+tree-sitter-php = "0.25.1"
+ureq = "2"
+walkdir = "2"
