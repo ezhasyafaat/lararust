@@ -82,7 +82,12 @@ Put requests in `<php-app>/lararust.cases.json` (or pass `--cases`):
 - Recording and gating use SQLite. Apps relying on MySQL/Postgres-only SQL need those queries checked by hand.
 - Generated code covers migrations, models, relationships (`BelongsTo`, `HasOne`, `HasMany`, `BelongsToMany`), FormRequest rules, and routes. Controllers, jobs, mail, notifications, policies, and commands go through the agent; anything the generator can't translate is left as a `TODO(lararust)` and listed by `scaffold`.
 - Session-authenticated and CSRF-protected browser flows need user-written cases; generated cases target JSON APIs.
-- Laravel for Rust is in beta, so generated code follows the `laravel-rust` 0.1 APIs.
+- Laravel for Rust is in beta, so generated code follows the `laravel-rust` 0.1 APIs. It has been tested against `laravel-rust` 0.1.4.
+- Blade views are not translated. Routes that render them stay forwarded to PHP by the front door until ported.
+- Jobs, mail, notifications, and events are detected by `analyze` but not recorded, so the gate does not check them.
+- FormRequest rules without a Laravel for Rust equivalent are listed by `scaffold` instead of generated.
+- Laravel for Rust does not serialize `BelongsToMany` pivot data, so responses that include `pivot` won't match until the PHP model hides it or the handler adds it.
+- The `port` loop has been tested with a scripted agent only, not yet with Claude Code, Codex, or another real AI agent.
 
 See [docs/STATUS.md](docs/STATUS.md) for what has been verified.
 
