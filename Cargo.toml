@@ -1,6 +1,6 @@
 [package]
 name = "lararust"
-version = "0.1.1"
+version = "0.1.2"
 edition = "2024"
 description = "Migrate a Laravel PHP app to Laravel for Rust (laravel/rust), route by route, checked against the original's recorded behavior."
 license = "MIT"
