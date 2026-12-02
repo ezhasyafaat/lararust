@@ -84,3 +84,6 @@ Put requests in `<php-app>/lararust.cases.json` (or pass `--cases`):
 
 See [docs/STATUS.md](docs/STATUS.md) for what has been verified.
 
+## Contributing
+
+Issues and pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) and the [Code of Conduct](CODE_OF_CONDUCT.md).
