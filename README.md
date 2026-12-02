@@ -1,6 +1,8 @@
 # lararust
 
-Port a Laravel PHP application to [Laravel for Rust](https://github.com/laravel/rust), route by route, and check that it still behaves the same.
+Migrate a **Laravel PHP** application to **[Laravel for Rust](https://github.com/laravel/rust)**, the official Laravel framework for Rust, route by route, and check that it still behaves the same.
+
+This is not a generic PHP-to-Rust translator. The output is a Laravel for Rust app: `#[model]` structs and relationships, `#[laravel::input]` validated inputs, Laravel for Rust migrations, routes, and handlers.
 
 It works like [rust-anything](https://github.com/erkamyaman/rust-anything), but it understands Laravel: routes, controllers, Eloquent models, migrations, and FormRequests. The finish line is behavior, not code: every request recorded against the PHP app has to get the same answer from the Rust app.
 
@@ -76,15 +78,3 @@ Put requests in `<php-app>/lararust.cases.json` (or pass `--cases`):
 
 See [docs/STATUS.md](docs/STATUS.md) for what has been verified.
 
----
-
-## Bahasa Indonesia
-
-`lararust` memindahkan aplikasi Laravel PHP ke Laravel for Rust secara bertahap, route per route. Setiap langkah dicek dengan perilaku asli aplikasi PHP.
-
-1. `analyze`: membaca aplikasi PHP (route, model, relasi, migrasi, FormRequest, job, mail) dan menulis rencana port.
-2. `scaffold`: membuat app Laravel Rust. Migrasi, model, input tervalidasi, dan route di-generate otomatis. Tiap handler awalnya meneruskan request ke app PHP, jadi app Rust langsung jalan.
-3. `record`: menjalankan app PHP di database SQLite yang baru di-seed, lalu merekam respons dan perubahan database untuk tiap request.
-4. `gate`: memutar ulang rekaman ke app Rust dan membandingkan status, body, redirect, dan perubahan database.
-5. `port`: menyerahkan route berikutnya ke AI agent, lalu build dan gate. Kalau gagal, error dan hasil gate dikirim balik ke agent sampai lolos atau jatah ronde habis.
-6. `serve`: app Rust jadi front door. Route yang sudah di-port jalan di Rust, sisanya diteruskan ke PHP.
